@@ -181,6 +181,8 @@ config:
     research: 3
 ```
 
+单个源还可以写 `windowHours`（可选）覆盖全局窗口：`feeds.js` 里 `RobotOps` 就用 7200 小时把「几个月才更一篇」的工程长文纳入候选，同时用 `sourceCaps.RobotOps = 2` 限制它每天最多占 2 条，避免旧文刷屏。
+
 ## 改源
 
 `feeds.js` 导出 `DEFAULT_FEEDS`，一个源就是一行：
@@ -202,7 +204,7 @@ config:
 
 **政策**：中国政府网·政策、中新网·国内（按政策关键词过滤，30 天窗口）
 
-**英文**：OpenAI News、Google AI Blog、Google DeepMind、IEEE Spectrum（AI / Robotics）、TechCrunch AI、MIT Technology Review（AI）、MarkTechPost、NVIDIA Blog、BAIR、Microsoft Research、The Verge（AI）、The Decoder、RobotOps、arXiv cs.RO
+**英文**：OpenAI News、Google AI Blog、Google DeepMind、IEEE Spectrum（AI / Robotics）、TechCrunch AI、MIT Technology Review（AI）、MarkTechPost、NVIDIA Blog、BAIR、Microsoft Research、The Verge（AI）、The Decoder、RobotOps（工程长文，7200h 窗口、单日最多 2 条）、arXiv cs.RO
 
 </details>
 

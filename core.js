@@ -22,7 +22,7 @@ export const DEFAULT_OPTIONS = {
   windowHours: 42,
   maxItems: 20,
   maxPerSource: 6,
-  sourceCaps: { 哔哩哔哩: 3, 知乎热榜: 2, '中国政府网·政策': 3, '中新网·国内': 2 },
+  sourceCaps: { 哔哩哔哩: 3, 知乎热榜: 2, '中国政府网·政策': 3, '中新网·国内': 2, RobotOps: 2 },
   minScore: 4.5,
   topNewsCount: 3,
   topicFloors: { policy: 1, embodied: 3, industry: 2, research: 2 },
