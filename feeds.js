@@ -58,6 +58,7 @@ export const DEFAULT_FEEDS = [
   { name: '知乎热榜', type: 'zhihu', url: 'https://api.zhihu.com/topstory/hot-list?limit=50', weight: 0.7, lang: 'zh' },
   { name: '中国政府网·政策', type: 'govpolicy', url: 'https://www.gov.cn/zhengce/', weight: 1.2, lang: 'zh', filter: 'policy', note: '国务院政策文件 / 部委文件' },
   { name: '中新网·国内', url: 'https://www.chinanews.com.cn/rss/china.xml', weight: 0.9, lang: 'zh', filter: 'policy', note: '国家政策文件 / 部委发布' },
+  { name: 'RobotOps', url: 'https://robotops.pro/rss.xml', weight: 1.0, lang: 'en', windowHours: 720 },
 ];
 
 export const RESEARCH_SOURCES = new Set(['arXiv cs.RO', 'BAIR Blog', 'Microsoft Research']);

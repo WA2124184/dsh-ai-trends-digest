@@ -29,7 +29,7 @@ A finished digest looks like this:
 
 ```markdown
 # AI 趋势日报 · 2026-11-03
-> 具身智能 & 大模型 · 27/27 个订阅源 · 时间窗内 210 条 · 精选 20 条
+> 具身智能 & 大模型 · 28/28 个订阅源 · 时间窗内 210 条 · 精选 20 条
 
 ## 🔥 今日要闻
 1. **【示例】人形机器人量产线落地** — 量子位
@@ -198,7 +198,7 @@ config:
 
 **中文**：量子位、新智元、雷峰网、爱范儿、极客公园、IT之家、钛媒体、InfoQ 中文、Solidot
 
-**English**：OpenAI News、Google AI Blog、Google DeepMind、IEEE Spectrum (AI / Robotics)、TechCrunch AI、MIT Technology Review (AI)、MarkTechPost、NVIDIA Blog、BAIR、Microsoft Research、The Verge (AI)、The Decoder、arXiv cs.RO
+**English**：OpenAI News、Google AI Blog、Google DeepMind、IEEE Spectrum (AI / Robotics)、TechCrunch AI、MIT Technology Review (AI)、MarkTechPost、NVIDIA Blog、BAIR、Microsoft Research、The Verge (AI)、The Decoder、RobotOps、arXiv cs.RO
 
 </details>
 

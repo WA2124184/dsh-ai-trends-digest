@@ -20,7 +20,7 @@ English: [README.md](./README.md)
 
 模型会调用 `ai_trends_digest`，做四件事：
 
-1. 抓取 **27 个 RSS / Atom / arXiv / 政策源**（中英文都有）；
+1. 抓取 **28 个 RSS / Atom / arXiv / 政策源**（中英文都有）；
 2. 只保留最近 42 小时，去掉重复新闻；
 3. 按主题分类，并**给每个主题保底名额**，机器人新闻不会融资稿挤掉；
 4. 写出 `<日期>.md`、`<日期>.html`、`<日期>-phone.html`（手机可点版）、`<日期>-mobile.txt`（纯文本）以及 `latest.*` 固定名文件和一份 JSON 快照。
@@ -29,7 +29,7 @@ English: [README.md](./README.md)
 
 ```markdown
 # AI 趋势日报 · 2026-11-03
-> 具身智能 & 大模型 · 27/27 个订阅源 · 时间窗内 210 条 · 精选 20 条
+> 具身智能 & 大模型 · 28/28 个订阅源 · 时间窗内 210 条 · 精选 20 条
 
 ## 🔥 今日要闻
 1. **【示例】人形机器人量产线落地** — 量子位
@@ -166,7 +166,7 @@ ai_trends_digest(output_dir="D:/AI日报", max_items=20)
 | `topicFloors` | `{policy:1, embodied:3, industry:2, research:2}` | 各主题保底条数 |
 | `keepDays` | `90` | 归档保留天数（`0` 不清理） |
 | `outputDir` | `~/.dsh/ai-trends-digest` | 默认归档目录 |
-| `feeds` | 内置 27 源 | 整表替换源列表 |
+| `feeds` | 内置 28 源 | 整表替换源列表 |
 
 例子——想要一份更厚的早报，并且机器人优先：
 
@@ -196,11 +196,13 @@ config:
 - 用 `sourceCaps` 控制单个源最多入选几条（默认 B 站 3、知乎 2）。
 
 <details>
-<summary>内置的 27 个源</summary>
+<summary>内置的 28 个源</summary>
 
 **中文**：量子位、新智元、雷峰网、爱范儿、极客公园、IT之家、钛媒体、InfoQ 中文、Solidot、哔哩哔哩、知乎热榜（后两个无官方 RSS，由内置适配器抓取）
 
-**英文**：OpenAI News、Google AI Blog、Google DeepMind、IEEE Spectrum（AI / Robotics）、TechCrunch AI、MIT Technology Review（AI）、MarkTechPost、NVIDIA Blog、BAIR、Microsoft Research、The Verge（AI）、The Decoder、arXiv cs.RO
+**政策**：中国政府网·政策、中新网·国内（按政策关键词过滤，30 天窗口）
+
+**英文**：OpenAI News、Google AI Blog、Google DeepMind、IEEE Spectrum（AI / Robotics）、TechCrunch AI、MIT Technology Review（AI）、MarkTechPost、NVIDIA Blog、BAIR、Microsoft Research、The Verge（AI）、The Decoder、RobotOps、arXiv cs.RO
 
 </details>
 
@@ -226,12 +228,12 @@ node "D:\tools\dsh-ai-trends-digest\examples\run.mjs" --output "D:\AI日报"
 node test/smoke.mjs --output ./.tmp-out --window 48
 ```
 
-会真的联网抓全部 27 个源，打印条数、源健康度、各主题分布和输出路径。退出码 `1` 表示一条都没选中（通常是周末没新闻或断网）。
+会真的联网抓全部 28 个源，打印条数、源健康度、各主题分布和输出路径。退出码 `1` 表示一条都没选中（通常是周末没新闻或断网）。
 
 ## 它是怎么工作的
 
 ```text
-27 个源 ──► 抓取（30 秒超时，重试 2 次）
+28 个源 ──► 抓取（30 秒超时，重试 2 次）
         ──► 解析 RSS / Atom / JSON Feed
         ──► 时间窗（政策 30 天） ──► 打分排序 ──► 同日/跨日事件去重
         ──► 分类（具身 / 大模型 / 产业 / 论文）
@@ -243,7 +245,7 @@ node test/smoke.mjs --output ./.tmp-out --window 48
 
 | 现象 | 原因 | 处理 |
 | --- | --- | --- |
-| 第一次跑要 20–40 秒 | 27 个源并行抓取 | 正常 |
+| 第一次跑要 20–40 秒 | 28 个源并行抓取 | 正常 |
 | 有几个源显示 `failed` | 源站 CDN 502 / 超时 | 稍后重试，不会中断整份日报 |
 | 「论文」板块是空的 | arXiv 最近没有新的 cs.RO 投稿（周末常见） | 正常 |
 | 同一条新闻出现两次 | 两个标题相似度低于 0.62 | 觉得碍眼可以调低 `core.js` 里的阈值 |
@@ -256,7 +258,7 @@ node test/smoke.mjs --output ./.tmp-out --window 48
 dsh-ai-trends-digest/
 ├─ index.js            # 插件入口：注册 ai_trends_digest 工具
 ├─ core.js             # 抓取 / 解析 / 去重 / 打分 / 渲染 / 归档
-├─ feeds.js            # 27 个默认源
+├─ feeds.js            # 28 个默认源
 ├─ cordis.patch.yml    # 安装时插入的配置行
 ├─ locale/{en,zh}.json # 插件市场展示文案
 ├─ icon.svg            # 插件图标

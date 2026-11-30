@@ -896,7 +896,7 @@ export async function buildDigest({ feeds = DEFAULT_FEEDS, options = {}, logger 
       logger(`✓ ${feed.name}：${parsed.length} 条（${Date.now() - started}ms）`);
       return {
         feed,
-        items: parsed.map((item) => ({ source: feed.name, sourceWeight: Number(feed.weight ?? 1), ...item })),
+        items: parsed.map((item) => ({ source: feed.name, sourceWeight: Number(feed.weight ?? 1), feedWindowHours: Number(feed.windowHours) || 0, ...item })),
       };
     }),
   );
@@ -918,7 +918,8 @@ export async function buildDigest({ feeds = DEFAULT_FEEDS, options = {}, logger 
   const policyCutoff = now.getTime() - (config.policyWindowHours || config.windowHours) * 3_600_000;
   const fresh = all.filter((item) => {
     if (!item.date) return false;
-    const cutoff = item.policy ? policyCutoff : now.getTime() - config.windowHours * 3_600_000;
+    const winH = item.feedWindowHours || (item.policy ? (config.policyWindowHours || config.windowHours) : config.windowHours);
+    const cutoff = now.getTime() - winH * 3_600_000;
     return item.date.getTime() >= cutoff && item.date.getTime() <= now.getTime() + 3_600_000;
   });
   logger(`时间窗内 ${fresh.length} 条（共 ${all.length} 条，窗口 ${config.windowHours}h）`);
