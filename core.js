@@ -90,7 +90,7 @@ export async function fetchBilibili(feed) {
         if (!video.bvid || seen.has(video.bvid)) continue;
         seen.add(video.bvid);
         const title = unpackHtml(video.title);
-        if (/直播回放|切片|搬运|AI生成视频|合集/.test(title)) continue;
+        if (/直播回放|切片|搬运|AI生成视频|合集|招聘|培训|租售|维修|欢迎加入|商务合作|招生|私信|加微信|进群|代理|加盟/.test(title)) continue;
         out.push({
           title,
           link: `https://www.bilibili.com/video/${video.bvid}`,
@@ -438,7 +438,15 @@ export function dedupe(items, { df = bigramDf(items.map((i) => titleKey(i.title)
       if (previousLinks.has(link)) { crossDayDropped += 1; continue; }
     }
     if (previous.some((p) => eventDup(p.key, key, df) || entityDup(p.title || '', item.title, edf))) { crossDayDropped += 1; continue; }
-    if (kept.some((k) => eventDup(titleKey(k.title), key, df) || entityDup(k.title, item.title, edf))) { sameDayDropped += 1; continue; }
+    const dupOf = kept.find((k) => eventDup(titleKey(k.title), key, df) || entityDup(k.title, item.title, edf));
+    if (dupOf) {
+      sameDayDropped += 1;
+      if (dupOf.source !== item.source) {
+        dupOf.alsoSources = dupOf.alsoSources || [];
+        if (!dupOf.alsoSources.includes(item.source)) dupOf.alsoSources.push(item.source);
+      }
+      continue;
+    }
     if (link) links.add(link);
     kept.push(item);
   }
@@ -557,7 +565,11 @@ export function selectItems(scored, options) {
 }
 
 export function pickTopNews(picked, count) {
-  const sorted = [...picked].sort((a, b) => b.score - a.score);
+  const sorted = [...picked].sort((a, b) => {
+    const ca = (a.alsoSources?.length || 0) > 0 ? 1 : 0;
+    const cb = (b.alsoSources?.length || 0) > 0 ? 1 : 0;
+    return cb - ca || b.score - a.score;
+  });
   const seen = new Set();
   const top = [];
   for (const item of sorted) {
